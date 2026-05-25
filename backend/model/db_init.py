@@ -210,6 +210,20 @@ def init_database():
     );
     """)
 
+    # 爬虫源版本表
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS spider_source_version (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        source_id INTEGER NOT NULL,
+        version VARCHAR(20) NOT NULL,
+        headers TEXT,
+        parse_rules TEXT,
+        is_active INTEGER DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (source_id) REFERENCES spider_source(id) ON DELETE CASCADE
+    );
+    """)
+
     # AI分析会话表
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS ai_analysis_session (
@@ -437,5 +451,27 @@ def init_database():
     print("[OK] 测试账号：13800138001 / 123456（普通用户）")
     print("[OK] 示例数据表：product, customer, sales_order")
 
+def migrate_database():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON;")
+
+    migrations = [
+        "ALTER TABLE crawl_task ADD COLUMN is_paused INTEGER DEFAULT 0",
+        "ALTER TABLE news_info ADD COLUMN retention_days INTEGER DEFAULT 0",
+    ]
+
+    for sql in migrations:
+        try:
+            cursor.execute(sql)
+        except sqlite3.OperationalError:
+            pass
+
+    conn.commit()
+    cursor.close()
+    conn.close()
+    print("[OK] 数据库迁移完成！")
+
 if __name__ == '__main__':
     init_database()
+    migrate_database()

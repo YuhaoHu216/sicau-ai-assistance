@@ -61,11 +61,11 @@
       </div>
       <div class="result-content">
         <div v-if="detectionResult.safe" class="result-safe">
-          <el-icon class="success-icon"><CheckCircle /></el-icon>
+          <el-icon class="success-icon"><CircleCheck /></el-icon>
           <span>{{ detectionResult.reason }}</span>
         </div>
         <div v-else class="result-danger">
-          <el-icon class="danger-icon"><AlertTriangle /></el-icon>
+          <el-icon class="danger-icon"><Warning /></el-icon>
           <span>检测到违规内容！</span>
           <div class="violations-list">
             <h4>违规详情：</h4>
@@ -87,7 +87,7 @@
 </template>
 
 <script setup>import { ref } from 'vue';
-import { CheckCircle, AlertTriangle } from '@element-plus/icons-vue';
+import { CircleCheck, Warning } from '@element-plus/icons-vue';
 import axios from 'axios';
 const startTime = ref('');
 const endTime = ref('');

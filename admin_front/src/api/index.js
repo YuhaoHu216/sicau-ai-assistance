@@ -78,11 +78,20 @@ export const spiderApi = {
   sourceCreate: data => instance.post('/spider/source_create', data),
   sourceUpdate: data => instance.post('/spider/source_update', data),
   sourceDelete: params => instance.post('/spider/source_delete', null, { params }),
+  sourcePreview: data => instance.post('/spider/source_preview', data),
+  sourceVersionSave: data => instance.post('/spider/source_version_save', data),
+  sourceVersions: params => instance.post('/spider/source_versions', null, { params }),
+  sourceVersionRollback: data => instance.post('/spider/source_version_rollback', data),
+  sourcesSimple: () => instance.post('/spider/sources_simple'),
   taskCreate: data => instance.post('/spider/task_create', data),
   taskList: params => instance.post('/spider/task_list', null, { params }),
   taskGet: params => instance.post('/spider/task_get', null, { params }),
+  taskPause: data => instance.post('/spider/task_pause', data),
+  taskStop: data => instance.post('/spider/task_stop', data),
+  taskRetry: data => instance.post('/spider/task_retry', data),
+  taskDelete: data => instance.post('/spider/task_delete', data),
   newsList: params => instance.post('/spider/news_list', null, { params }),
-  newsGet: params => instance.post('/spider/news_get', null, { params })
+  newsGet: params => instance.post('/spider/news_get', null, { params }),
 }
 
 export const analysisApi = {
@@ -106,5 +115,6 @@ export const newsApi = {
   get: params => instance.post('/spider/news_get', null, { params }),
   create: data => instance.post('/spider/news_create', data),
   update: data => instance.post('/spider/news_update', data),
-  delete: params => instance.post('/spider/news_delete', null, { params })
+  delete: data => instance.post('/spider/news_delete', data),
+  deleteBatch: data => instance.post('/spider/news_delete_batch', data)
 }

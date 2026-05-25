@@ -42,6 +42,13 @@ if __name__ == "__main__":
     
     app = Application(handlers, **settings)
     
+    try:
+        from backend.service.SpiderService import init_scheduler
+        init_scheduler()
+        print("爬虫调度器已启动")
+    except Exception as e:
+        print(f"爬虫调度器启动失败（Crawl4AI可能未安装）: {e}")
+
     import tornado.ioloop
     port = 8889
     app.listen(port)
